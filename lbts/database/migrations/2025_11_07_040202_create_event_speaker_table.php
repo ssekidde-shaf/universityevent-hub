@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::create('event_speaker', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('event_id')->constrained()->onDelete('cascade');
+            $table->foreignId('speaker_id')->constrained()->onDelete('cascade');
+            $table->string('session_role')->default('Speaker');
+            $table->timestamps();
+
+            // Unique constraint to prevent duplicate event-speaker combinations
+            $table->unique(['event_id', 'speaker_id']);
+        });
+    }
+
+    public function down()
+    {
+        Schema::dropIfExists('event_speaker');
+    }
+};
